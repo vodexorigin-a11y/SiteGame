@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberBPMArena</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="brand">
+          <img src="/icon.svg" alt="CyberBPMArena" />
+          <div>
+            <p class="eyebrow">Киберспортивная арена рейтингов</p>
+            <h1>CyberBPMArena</h1>
+            <p class="lead">
+              Честная статистика, ELO и кланы. Никаких почт — только никнейм и
+              результат.
+            </p>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div class="stat">
+            <span>1000</span>
+            <p>Стартовый ELO</p>
+          </div>
+          <div class="stat">
+            <span>24/7</span>
+            <p>Рейтинговые матчи</p>
+          </div>
+          <div class="stat">
+            <span>0%</span>
+            <p>Фейков, лимиты активны</p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="grid two">
+          <div class="panel">
+            <h2>Регистрация</h2>
+            <p>Только никнейм. Он становится вашим ID по всей системе.</p>
+            <form id="register-form">
+              <label>
+                Никнейм
+                <input type="text" name="nickname" required minlength="3" />
+              </label>
+              <label>
+                Аватар (URL)
+                <input type="url" name="avatarUrl" placeholder="https://" />
+              </label>
+              <button type="submit">Создать профиль</button>
+            </form>
+            <div class="feedback" id="register-feedback"></div>
+          </div>
+          <div class="panel">
+            <h2>Текущая сессия</h2>
+            <p>Активный игрок используется во всех действиях.</p>
+            <div class="session" id="session-card">
+              <div>
+                <h3>Нет активного игрока</h3>
+                <p>Зарегистрируйтесь или найдите профиль ниже.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="profile-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Профиль игрока</h2>
+              <p>История матчей и команд всегда из реальной базы.</p>
+            </div>
+            <form id="profile-search">
+              <input type="text" name="nickname" placeholder="Никнейм" />
+              <button type="submit">Открыть</button>
+            </form>
+          </div>
+          <div id="profile-content" class="profile-content"></div>
+        </section>
+
+        <section class="grid two">
+          <div class="panel">
+            <h2>Создать команду</h2>
+            <form id="team-form">
+              <label>
+                Название
+                <input type="text" name="name" required />
+              </label>
+              <label>
+                Тег
+                <input type="text" name="tag" required maxlength="5" />
+              </label>
+              <button type="submit">Создать клан</button>
+            </form>
+            <div class="feedback" id="team-feedback"></div>
+          </div>
+          <div class="panel">
+            <h2>Заявка в команду</h2>
+            <form id="join-form">
+              <label>
+                ID команды
+                <input type="number" name="teamId" required />
+              </label>
+              <button type="submit">Отправить заявку</button>
+            </form>
+            <div class="feedback" id="join-feedback"></div>
+          </div>
+        </section>
+
+        <section class="grid two">
+          <div class="panel">
+            <h2>Заявки (капитан)</h2>
+            <form id="requests-form">
+              <label>
+                ID команды
+                <input type="number" name="teamId" required />
+              </label>
+              <button type="submit">Показать заявки</button>
+            </form>
+            <div id="requests-list" class="list"></div>
+          </div>
+          <div class="panel">
+            <h2>Отчёт о матче</h2>
+            <form id="match-form">
+              <label>
+                ID вашей команды
+                <input type="number" name="teamId" required />
+              </label>
+              <label>
+                ID соперника
+                <input type="number" name="opponentTeamId" required />
+              </label>
+              <label>
+                Результат
+                <select name="result">
+                  <option value="win">Победа</option>
+                  <option value="loss">Поражение</option>
+                </select>
+              </label>
+              <button type="submit">Отправить отчёт</button>
+            </form>
+            <div class="feedback" id="match-feedback"></div>
+          </div>
+        </section>
+
+        <section class="grid two">
+          <div class="panel">
+            <h2>Подтверждение матча</h2>
+            <form id="confirm-form">
+              <label>
+                ID матча
+                <input type="number" name="matchId" required />
+              </label>
+              <label>
+                Решение
+                <select name="accept">
+                  <option value="true">Подтвердить</option>
+                  <option value="false">Отклонить</option>
+                </select>
+              </label>
+              <button type="submit">Отправить</button>
+            </form>
+            <div class="feedback" id="confirm-feedback"></div>
+          </div>
+          <div class="panel">
+            <h2>Профиль команды</h2>
+            <form id="team-search">
+              <label>
+                ID команды
+                <input type="number" name="teamId" required />
+              </label>
+              <button type="submit">Открыть</button>
+            </form>
+            <div id="team-profile"></div>
+          </div>
+        </section>
+
+        <section class="grid two">
+          <div class="panel">
+            <h2>Топ игроков</h2>
+            <div id="players-ranking" class="ranking"></div>
+          </div>
+          <div class="panel">
+            <h2>Топ команд</h2>
+            <div id="teams-ranking" class="ranking"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
