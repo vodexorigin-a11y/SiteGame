@@ -1,0 +1,14 @@
+{
+  "name": "cyber-bpm-arena",
+  "version": "1.0.0",
+  "description": "CyberBPMArena esports platform",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "express": "^4.19.2"
+  }
+}
